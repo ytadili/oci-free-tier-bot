@@ -42,8 +42,8 @@ jobs:
           OCI_SSH_PUBLIC_KEY: ${{ secrets.OCI_SSH_PUBLIC_KEY }}
           OCI_AVAILABILITY_DOMAINS: ${{ secrets.OCI_AVAILABILITY_DOMAINS }}
           OCI_SHAPE: "VM.Standard.A1.Flex"
-          OCI_OCPUS: "4"
-          OCI_MEMORY_GB: "24"
+          OCI_OCPUS: "2"
+          OCI_MEMORY_GB: "12"
           OCI_BOOT_VOLUME_GB: "50"
           OCI_DISPLAY_NAME: "free-tier-vpn"
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
