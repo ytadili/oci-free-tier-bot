@@ -117,6 +117,8 @@ def main():
     ad_names = [ad.strip() for ad in env("OCI_AVAILABILITY_DOMAINS").split(",") if ad.strip()]
     ad_delay = int(env("OCI_AD_DELAY_SECONDS", required=False, default="5"))
 
+    had_unexpected_error = False
+
     for ad_name in ad_names:
         log.info(f"Trying availability domain {ad_name}...")
         try:
@@ -134,6 +136,7 @@ def main():
             if is_capacity_error(e):
                 log.info(f"No capacity in {ad_name} ({e.status} {e.code}).")
             else:
+                had_unexpected_error = True
                 log.error(f"Unexpected OCI error in {ad_name}: {e.status} {e.code} {e.message}")
                 notify(
                     "Bot OCI : erreur inattendue",
@@ -143,7 +146,10 @@ def main():
         time.sleep(ad_delay)
 
     log.info("Aucune capacité disponible pour le moment sur les AD testées.")
-    return 1
+    # "Pas de capacité" est l'état normal/attendu : on sort en succès (0) pour que
+    # GitHub Actions n'affiche pas d'échec à chaque run. Seule une vraie erreur
+    # inattendue (identifiants, config...) doit faire échouer le run visiblement.
+    return 1 if had_unexpected_error else 0
 
 
 if __name__ == "__main__":
