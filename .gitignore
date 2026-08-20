@@ -1,6 +1,9 @@
 .env
 *.pem
+*.key
+*.key.pub
 __pycache__/
 *.pyc
 README.md
 ssh/
+oci_api_key/
